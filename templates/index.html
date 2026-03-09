@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Weather Finder</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌤 Weather Finder</h1>
+<p class="tagline">Check real-time weather of any city</p>
+
+<form method="POST">
+
+<input type="text" name="city" placeholder="Enter City Name..." required>
+
+<button type="submit">Check Weather</button>
+
+</form>
+
+{% if weather %}
+
+<div class="weather-card">
+
+<h2>{{ weather.city }}, {{ weather.country }}</h2>
+
+<img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+
+<p class="temp">🌡 Temperature: {{ weather.temperature }} °C</p>
+
+<p>💧 Humidity: {{ weather.humidity }} %</p>
+
+<p>🌬 Wind Speed: {{ weather.wind }} m/s</p>
+
+<p>📊 Pressure: {{ weather.pressure }} hPa</p>
+
+<p>☁ Condition: {{ weather.description }}</p>
+
+</div>
+
+{% endif %}
+
+{% if error %}
+
+<p class="error">{{ error }}</p>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
